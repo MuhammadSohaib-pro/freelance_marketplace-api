@@ -1,18 +1,16 @@
-# Environment variables (contains your SECRET_KEY and DATABASE_URL)
+# Secrets
 .env
 
-# Virtual environment (huge folder, not needed on GitHub)
+# Python
 .venv/
-
-# Python bytecode
 __pycache__/
 *.pyc
-
-# Pytest cache
 .pytest_cache/
 
-# VS Code settings
+# Editor and OS
 .vscode/
-
-# Mac junk
+.idea/
 .DS_Store
+
+# Logs
+*.log
