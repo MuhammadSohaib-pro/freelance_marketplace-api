@@ -1,6 +1,11 @@
-from sqlalchemy import Column, Integer, Text, CheckConstraint, ForeignKey, DateTime, func
-import enum
+from sqlalchemy import Text, CheckConstraint, ForeignKey, DateTime, func
+from datetime import datetime
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.session import Base
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.modules.jobs.models import Job
 
 class Review(Base):
     __tablename__ = "reviews"
@@ -8,10 +13,12 @@ class Review(Base):
         CheckConstraint("rating BETWEEN 1 AND 5", name="ck_review_rating_range"),
     )
 
-    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    review = Column(Text, nullable=False)
-    rating = Column(Integer, nullable=False)
-    reviewer_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    reviewee_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    job_id = Column(Integer, ForeignKey("jobs.id"), unique=True, nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    review: Mapped[str] = mapped_column(Text)
+    rating: Mapped[int] 
+    reviewer_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    reviewee_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    job: Mapped["Job"] = relationship(back_populates="review")
