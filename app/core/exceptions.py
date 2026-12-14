@@ -1,0 +1,14 @@
+# core/exceptions.py
+class AppException(Exception):
+    status_code = 500
+    detail = "Internal server error"
+    headers: dict | None = None
+
+class UserAlreadyExistsException(AppException):
+    status_code = 409
+    detail = "Email already registered"
+
+class InvalidCredentialsException(AppException):
+    status_code = 401
+    detail = "Invalid email or password"
+    headers = {"WWW-Authenticate": "Bearer"}
