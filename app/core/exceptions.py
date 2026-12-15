@@ -12,3 +12,12 @@ class InvalidCredentialsException(AppException):
     status_code = 401
     detail = "Invalid email or password"
     headers = {"WWW-Authenticate": "Bearer"}
+
+class UnAuthorizedException(AppException):
+    status_code = 401
+    detail = "Invalid token"
+    # headers = {"WWW-Authenticate": "Bearer"}
+
+class ForbiddenException(AppException):
+    status_code = 403
+    detail = "You do not have permission to perform this action"
