@@ -1,4 +1,5 @@
-# core/exceptions.py
+#  User related exceptions
+
 class AppException(Exception):
     status_code = 500
     detail = "Internal server error"
@@ -16,8 +17,18 @@ class InvalidCredentialsException(AppException):
 class UnAuthorizedException(AppException):
     status_code = 401
     detail = "Invalid token"
-    # headers = {"WWW-Authenticate": "Bearer"}
+    headers = {"WWW-Authenticate": "Bearer"}
 
 class ForbiddenException(AppException):
     status_code = 403
     detail = "You do not have permission to perform this action"
+
+#  Job related exceptions
+
+class JobNotFoundException(AppException):
+    status_code = 404
+    detail = "Job not found"
+
+class JobNotEditableException(AppException):
+    status_code = 409
+    detail = "Job is no longer open for editing"
