@@ -32,3 +32,19 @@ class JobNotFoundException(AppException):
 class JobNotEditableException(AppException):
     status_code = 409
     detail = "Job is no longer open for editing"
+
+class ProposalNotFoundException(AppException):
+    status_code = 404
+    detail = "Proposal not found"
+
+class ProposalAlreadyExistsException(AppException):
+    status_code = 409
+    detail = "Proposal already exists"
+
+class JobNotOpenException(AppException):
+    status_code = 409
+    detail = "Job is not open for proposals"
+
+class ProposalNotPendingException(AppException):
+    status_code = 409
+    detail = "Proposal is no longer at the pending state"
