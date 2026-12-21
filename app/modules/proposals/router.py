@@ -24,3 +24,7 @@ def get_job_proposals(job_id: int, db: Session = Depends(get_db), current_user: 
 @router.get("/proposals/me", response_model=list[ProposalResponse])
 def get_my_proposals(db: Session = Depends(get_db), current_user: User = Depends(require_role(UserRole.freelancer))):
     return service.get_my_proposals(db=db, current_user=current_user)
+
+@router.post("/proposals/{proposal_id}/accept", response_model=ProposalResponse)
+def accept_proposal(proposal_id:int, db: Session = Depends(get_db), current_user: User = Depends(require_role(UserRole.client))):
+    return service.accept_proposal(db=db, proposal_id=proposal_id, current_user=current_user)

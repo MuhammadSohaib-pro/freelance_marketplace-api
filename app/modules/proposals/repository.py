@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-from sqlalchemy import select
-from app.modules.proposals.models import Proposal
+from sqlalchemy import select, update
+from app.modules.proposals.models import Proposal, ProposalStatus
 
 
 def create(db: Session, proposal: Proposal) -> Proposal:
@@ -24,3 +24,6 @@ def list_by_job(db: Session, job_id: int):
 
 def list_by_user(db: Session, user_id: int):
     return db.execute(select(Proposal).where(Proposal.user_id == user_id).order_by(Proposal.created_at.desc())).scalars().all()
+
+def reject_other_pending(db: Session, job_id: int, proposal_id: int):
+    db.execute(update(Proposal).where(Proposal.job_id == job_id, Proposal.status == ProposalStatus.pending, Proposal.id != proposal_id).values(status= ProposalStatus.rejected))
