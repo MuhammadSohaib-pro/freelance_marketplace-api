@@ -33,6 +33,10 @@ class JobNotEditableException(AppException):
     status_code = 409
     detail = "Job is no longer open for editing"
 
+class JobNotInProgressException(AppException):
+    status_code = 409
+    detail = "Job is not in progress"
+
 class ProposalNotFoundException(AppException):
     status_code = 404
     detail = "Proposal not found"

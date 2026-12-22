@@ -4,6 +4,7 @@ from app.core.exceptions import (
     ForbiddenException,
     JobNotEditableException,
     JobNotFoundException,
+    JobNotInProgressException,
 )
 from app.modules.jobs import repository
 from app.modules.jobs.models import Job, JobStatus
@@ -45,3 +46,17 @@ def update_job(db: Session, job_id: int, data: JobUpdate, current_user: User) ->
 def delete_job(db: Session, job_id: int, current_user: User) -> None:
     job = _get_editable_job(db, job_id, current_user)
     repository.delete(db, job)
+
+def complete_job(db: Session, job_id: int, current_user: User) -> Job:
+    job = get_job_by_id(db, job_id)
+    if job.user_id != current_user.id:
+        raise ForbiddenException()
+    if job.status != JobStatus.in_progress:
+        raise JobNotInProgressException()
+    try:
+        job.status = JobStatus.completed
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    return job

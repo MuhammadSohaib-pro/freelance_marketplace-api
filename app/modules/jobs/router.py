@@ -34,3 +34,7 @@ def update_job(job_id: int, request: JobUpdate, db: Session = Depends(get_db), c
 @router.delete("/jobs/{job_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_job(job_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     return service.delete_job(db=db, job_id=job_id, current_user=current_user)
+
+@router.post("/jobs/{job_id}/complete", response_model=JobResponse)
+def complete_job(job_id: int, db: Session = Depends(get_db), current_user: User = Depends(require_role(UserRole.client))):
+    return service.complete_job(db=db, job_id=job_id, current_user=current_user)
