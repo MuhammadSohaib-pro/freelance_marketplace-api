@@ -52,3 +52,15 @@ class JobNotOpenException(AppException):
 class ProposalNotPendingException(AppException):
     status_code = 409
     detail = "Proposal is no longer at the pending state"
+
+class JobNotCompletedException(AppException):
+    status_code = 409
+    detail = "Job is not completed"
+
+class ReviewAlreadyExistsException(AppException):
+    status_code = 409
+    detail = "Review already exists"
+
+class ReviewNotFoundException(AppException):
+    status_code = 404
+    detail = "Review not found"
