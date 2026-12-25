@@ -7,6 +7,7 @@ class Config:
     PROJECT_NAME: str = "Freelance Marketplace API"
     DATABASE_URL = os.getenv("DATABASE_URL")
     SECRET_KEY: str = os.getenv("SECRET_KEY")
+    TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 10
 
